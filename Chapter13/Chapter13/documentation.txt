@@ -1,0 +1,22 @@
+Chapter 13 Final Project - Randolph Daniels
+GitHub Repository URL: https://github.com/randolph-daniels/webd166
+
+Database — What did you import and test? I imported the webd166 quote file and tested adding and deleting quotes. I tested the bad word filter by using actual bad words instead of "badword" which is how I knew that the add, edit, and delete feature works. And then I tested "Badword" and they got filtered out which is how I knew that the filter worked.
+
+Variables — Where did you assign and display your name? I assigned my name to the $name variable in includes/functions.php and didplayed it in templates/footer.html using echo escape.
+
+Code comments — What did you change and comment on? I kept the  original starter comments and added my owns comments to changes I made. I set the visitor cookie in index.php, assigned my name in include/functions.php, added the "badword" filter, and built the while/foreach loops to display the favorite quotes in view_favorites.php.
+
+Strings — How did you handle BADWORD in both files? I added preg_replace() in add_quote.php and edit_quote.php right before the database query so any version of "badword" gets swapped out for asterisk.
+
+Control structures — How does the Login/Logout link change? I set up an if/else check in footer.html using is_administrator() so logged-in admins see Add Quote, View All Quotes,etc. While regular visitors only see Login.
+
+Arrays — How did you build and display $results? I used a while loop to grab the favorite rows  form the database into $results, then looped through them with foreach to print out the table
+
+Cookies and sessions — How did you test each? I set the webd166 cookie with my name in index.php, and tested the sessions by logging in, checking that the admin links showed up, logged bac out, and making sure add_quote.php blocked me when I logged out.
+
+Functions — How did you display the current year? I used PHP's date('Y') function in footer.html so the copyright year updates automatically.
+
+Testing — Which features worked? What did you fix? Everything worked once I got it running. Adding, editing, deleting, favorites, and the word filter all ran fine. I did accidentally print my name twice in the footer by using double $name on accident but I went back and deleted it.
+
+What I learned: I learned how all the pieces of a PHP site connect together using includes for headers and footer, pulling and updating data in MySQL with prepared statements , and using sessions to lock down admin pages.

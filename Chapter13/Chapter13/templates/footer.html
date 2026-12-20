@@ -1,0 +1,21 @@
+<?php // Chapter 13: Shared footer and administrator navigation. ?>
+</main>
+<footer class="site-footer">
+    <nav aria-label="Account navigation">
+   <?php
+   // FINAL PROJECT TASK: Displays an administrator navigation links if the user is logged in as an administrator. If not it will display a login link.ss
+if (is_administrator()) {
+echo '<a href="add_quote.php">Add Quote</a> | ';
+echo '<a href="view_quotes.php">View All Quotes</a> | ';
+echo '<a href="view_favorites.php">View Favorites</a> | ';
+echo '<a href="logout.php">Logout</a>';
+} else {
+echo '<a href="login.php">Login</a>';
+}
+?> 
+    </nav>
+    <p>Content &copy; <?php echo escape_html($name); ?> <?php echo date('Y'); ?></p> <!-- TODO: Display $name and date('Y') here. -->
+</footer>
+</div>
+</body>
+</html>
